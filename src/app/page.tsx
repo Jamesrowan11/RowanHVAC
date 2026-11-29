@@ -155,6 +155,25 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* Motto and verse */}
+        <section aria-labelledby="motto" className="bg-navy-900 text-white">
+          <div className="mx-auto max-w-3xl px-4 py-16 text-center sm:py-20">
+            <h2 id="motto" className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">
+              {COMPANY.motto}
+            </h2>
+            <figure className="mt-6">
+              <blockquote className="text-2xl font-semibold leading-snug sm:text-3xl">
+                <p>
+                  &ldquo;{COMPANY.verse.before}
+                  <span style={{ fontVariant: "small-caps" }}>{COMPANY.verse.lord}</span>
+                  {COMPANY.verse.after}&rdquo;
+                </p>
+              </blockquote>
+              <figcaption className="mt-4 text-sm text-navy-200">{COMPANY.verse.reference}</figcaption>
+            </figure>
+          </div>
+        </section>
+
         {/* Service area */}
         <section id="area" className="mx-auto max-w-6xl px-4 py-20">
           <div className="card grid items-center gap-8 overflow-hidden p-8 sm:grid-cols-2 sm:p-12">
@@ -286,6 +305,9 @@ export default function HomePage() {
               <Logo light />
               <p className="mt-4 max-w-xs text-sm text-navy-200">
                 {COMPANY.tagline}
+              </p>
+              <p className="mt-2 text-sm font-semibold italic text-accent">
+                {COMPANY.motto}
               </p>
               <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-navy-300">
                 Licensed &amp; Insured in Maryland
