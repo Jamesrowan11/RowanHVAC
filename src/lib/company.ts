@@ -14,6 +14,14 @@ export const COMPANY = {
   hours: "Monday–Friday 9:00 AM – 5:00 PM",
   tagline:
     "Reliable, honest HVAC service for Highland and Howard County, Maryland.",
+  motto: "Our family serving yours",
+  // Shown on the home page under the motto (NIV).
+  verse: {
+    before: "But as for me and my household, we will serve the ",
+    lord: "Lord", // printed in small capitals, as the NIV prints LORD
+    after: ".",
+    reference: "Joshua 24:15 (NIV)",
+  },
   serviceArea:
     "Highland, Clarksville, Fulton, Dayton, Maple Lawn, and surrounding Howard County, MD.",
   brands: "We service and install Trane, Carrier, and WaterFurnace systems.",
