@@ -382,6 +382,16 @@ export default function HomePage() {
             <p className="mt-2 text-navy-400">{COMPANY.credit}</p>
           </div>
         </div>
+        {/* Visit counter for Theresa's Rowan Copy dashboard (rowancopy.com → My sites). No cookies. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="https://rowancopy.com/v.php?d=rowanheatingandair.com"
+          alt=""
+          width={1}
+          height={1}
+          referrerPolicy="origin"
+          style={{ position: "absolute", width: 1, height: 1, opacity: 0, pointerEvents: "none" }}
+        />
       </footer>
     </>
   );
