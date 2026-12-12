@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { Stars } from "@/components/Stars";
@@ -9,6 +10,10 @@ import {
   WHY_CHOOSE,
   TESTIMONIALS,
 } from "@/lib/company";
+
+// The built-in home page. rowanheatingandair.com/ normally shows the page Theresa
+// edits in Rowan Copy (see src/app/route.ts); this is the fallback if that's unavailable.
+export const metadata: Metadata = { robots: { index: false, follow: true } };
 
 export default function HomePage() {
   return (
