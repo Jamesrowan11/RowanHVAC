@@ -17,6 +17,7 @@ const NAV_BY_ROLE: Record<string, NavItem[]> = {
     { href: "/portal/manuals", label: "Manuals" },
     { href: "/portal/admin/vehicles", label: "Vehicles" },
     { href: "/portal/admin/devices", label: "Van Terminals" },
+    { href: "/portal/admin/wifi", label: "Wi-Fi" },
     { href: "/portal/messages", label: "Messages" },
     { href: "/portal/profile", label: "My Profile" },
   ],
