@@ -95,6 +95,27 @@ model User {
 
   // Staff member's own company mailbox (the one they use in Roundcube)
   mailbox Mailbox?
+
+  // Guest Wi-Fi sign-ins (employees and admins)
+  wifiSessions WifiSession[]
+}
+
+// One sign-in on the company Wi-Fi (Starlink landing page -> /wifi).
+model WifiSession {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  level     String   @db.VarChar(20) // employee | admin
+  // Everything the router added to the landing page URL (device details), as JSON.
+  context   String   @db.Text
+  ip        String?  @db.VarChar(64)
+  userAgent String?  @db.VarChar(400)
+  released  Boolean  @default(false)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([createdAt])
 }
 
 // Single-use, expiring password-reset tokens. Only a hash of the token is stored.
