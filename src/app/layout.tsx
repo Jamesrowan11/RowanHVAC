@@ -8,11 +8,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default:
-      "Rowan Heating & Air Conditioning | HVAC in Highland & Howard County, MD",
+      "Rowan Heating & Air Conditioning | HVAC in Washington, DC, Howard & Carroll County",
     template: "%s | Rowan Heating & Air Conditioning",
   },
   description:
-    "Family-owned and operated in Howard County since 1958 — honest, dependable heating and cooling for Highland, Fulton, Clarksville, and surrounding Maryland communities.",
+    "Family-owned since 1958: honest, dependable heating and cooling for Washington, DC, Howard County and Carroll County. We service all makes and install Bosch and Goodman systems.",
   keywords: SEO_KEYWORDS,
   authors: [{ name: COMPANY.name }],
   openGraph: {
@@ -20,16 +20,16 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: COMPANY.name,
     title:
-      "Rowan Heating & Air Conditioning | HVAC in Highland & Howard County, MD",
+      "Rowan Heating & Air Conditioning | HVAC in Washington, DC, Howard & Carroll County",
     description:
-      "Reliable heating & cooling for Highland and Howard County. Family-owned since 1958.",
+      "Reliable heating & cooling for Washington, DC, Howard County and Carroll County. Family-owned since 1958.",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
     title: "Rowan Heating & Air Conditioning",
     description:
-      "Family-owned HVAC serving Highland & Howard County, MD since 1958.",
+      "Family-owned HVAC serving Washington, DC, Howard County and Carroll County since 1958.",
   },
   robots: { index: true, follow: true },
 };
@@ -43,7 +43,7 @@ const jsonLd = {
   email: COMPANY.email,
   url: SITE_URL,
   description:
-    "Family-owned heating and air conditioning company serving Highland, Fulton, and Howard County, Maryland since 1958.",
+    "Family-owned heating and air conditioning company serving Washington, DC, Howard County and Carroll County, Maryland since 1958.",
   address: {
     "@type": "PostalAddress",
     postOfficeBoxNumber: "109",
@@ -53,12 +53,9 @@ const jsonLd = {
     addressCountry: "US",
   },
   areaServed: [
-    "Highland, MD",
-    "Clarksville, MD",
-    "Fulton, MD",
-    "Dayton, MD",
-    "Maple Lawn, MD",
+    "Washington, DC",
     "Howard County, MD",
+    "Carroll County, MD",
   ],
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
@@ -66,7 +63,7 @@ const jsonLd = {
     opens: "09:00",
     closes: "17:00",
   },
-  brand: ["Trane", "Carrier", "WaterFurnace"],
+  brand: ["Bosch", "Goodman"],
 };
 
 export default function RootLayout({
