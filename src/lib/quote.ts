@@ -1,6 +1,12 @@
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { rateLimit } from "@/lib/rateLimit";
+import { sendEmail } from "@/lib/email";
+
+/** Who gets an email for each quote request (QUOTE_NOTIFY_EMAIL can change it). */
+export function quoteNotifyAddress(): string {
+  return process.env.QUOTE_NOTIFY_EMAIL?.trim() || "info@rowanheatingandair.com";
+}
 
 /** A quote request from the website: saved as a NEW request in the portal. */
 const schema = z.object({
@@ -42,16 +48,36 @@ export async function saveQuote(formData: FormData, ip: string): Promise<QuoteFo
     return { ok: false, error: "Please fix the errors below.", fieldErrors };
   }
   const data = parsed.data;
+  const name = data.name.trim();
+  const phone = data.phone.trim();
+  const email = data.email.toLowerCase().trim();
+  const message = data.message?.trim() || null;
   await prisma.request.create({
-    data: {
-      type: "QUOTE",
-      status: "NEW",
-      name: data.name.trim(),
-      phone: data.phone.trim(),
-      email: data.email.toLowerCase().trim(),
-      serviceNeeded: data.serviceNeeded,
-      message: data.message?.trim() || null,
-    },
+    data: { type: "QUOTE", status: "NEW", name, phone, email, serviceNeeded: data.serviceNeeded, message },
   });
+  // Email the office. The request is already saved, so a mail problem never loses it.
+  try {
+    await sendEmail({
+      to: [quoteNotifyAddress()],
+      subject: `New quote request: ${data.serviceNeeded} - ${name}`.replace(/[\r\n]+/g, " ").slice(0, 200),
+      body: [
+        "A new quote request came in from the website.",
+        "",
+        `Name:     ${name}`,
+        `Phone:    ${phone}`,
+        `Email:    ${email}`,
+        `Service:  ${data.serviceNeeded}`,
+        "",
+        "Message:",
+        message || "(none)",
+        "",
+        "Reply to this email to answer the customer. It is also in the portal under Requests.",
+      ].join("\n"),
+      replyTo: email,
+      appendSignature: false,
+    });
+  } catch (err) {
+    console.error("[quote] notification email failed:", (err as Error).message);
+  }
   return { ok: true };
 }

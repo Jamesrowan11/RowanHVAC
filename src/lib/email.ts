@@ -23,6 +23,8 @@ type SendArgs = {
   body: string; // plain text body (signature is appended by callers when desired)
   senderUserId?: string | null;
   appendSignature?: boolean;
+  /** Where replies go, e.g. the customer who filled in the quote form. */
+  replyTo?: string;
 };
 
 /** Parse "Name <addr@x>" or "addr@x" into ZeptoMail's sender shape. */
@@ -71,6 +73,7 @@ export async function sendViaZeptoMail(
   recipients: string[],
   subject: string,
   text: string,
+  replyTo?: string,
 ): Promise<boolean> {
   const host = process.env.ZEPTOMAIL_API_HOST || "api.zeptomail.com";
   if (!/^api\.zeptomail\.[a-z.]+$/.test(host)) {
@@ -89,6 +92,7 @@ export async function sendViaZeptoMail(
       to: recipients.map((address) => ({ email_address: { address } })),
       subject,
       textbody: text,
+      ...(replyTo ? { reply_to: [{ address: replyTo }] } : {}),
     }),
     signal: AbortSignal.timeout(15000),
   });
@@ -113,6 +117,7 @@ export async function sendEmail({
   body,
   senderUserId = null,
   appendSignature = true,
+  replyTo,
 }: SendArgs) {
   const recipients = to
     .map((t) => t.trim())
@@ -129,7 +134,7 @@ export async function sendEmail({
   const apiKey = process.env.RESEND_API_KEY;
   if (zeptoToken && recipients.length > 0) {
     try {
-      status = (await sendViaZeptoMail(zeptoToken, recipients, subject, finalBody)) ? "SENT" : "FAILED";
+      status = (await sendViaZeptoMail(zeptoToken, recipients, subject, finalBody, replyTo)) ? "SENT" : "FAILED";
     } catch (err) {
       status = "FAILED";
       console.error("[email] ZeptoMail threw:", err);
@@ -139,6 +144,7 @@ export async function sendEmail({
     try {
       await transport.sendMail({
         ...smtpFromHeaders(smtp.user),
+        ...(replyTo ? { replyTo } : {}),
         to: recipients,
         subject,
         text: finalBody,
@@ -158,6 +164,7 @@ export async function sendEmail({
         to: recipients,
         subject,
         text: finalBody,
+        ...(replyTo ? { replyTo } : {}),
       });
       status = error ? "FAILED" : "SENT";
       if (error) {

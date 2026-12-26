@@ -13,7 +13,7 @@ export const COMPANY = {
   },
   hours: "Monday–Friday 9:00 AM – 5:00 PM",
   tagline:
-    "Reliable, honest HVAC service for Highland and Howard County, Maryland.",
+    "Reliable, honest HVAC service for Washington, DC, Howard County and Carroll County.",
   motto: "Our family serving yours",
   // Shown on the home page under the motto (NIV).
   verse: {
@@ -23,8 +23,8 @@ export const COMPANY = {
     reference: "Joshua 24:15 (NIV)",
   },
   serviceArea:
-    "Highland, Clarksville, Fulton, Dayton, Maple Lawn, and surrounding Howard County, MD.",
-  brands: "We service and install Trane, Carrier, and WaterFurnace systems.",
+    "Mainly Washington, DC, plus all of Howard County and Carroll County, MD.",
+  brands: "We service all makes and models, and install Bosch and Goodman systems.",
   credit:
     "This website was made and is hosted by Rowan Copy, a part of the Northvale Unified family.",
 };
@@ -161,12 +161,12 @@ export const SEO_KEYWORDS = [
   "heat pump sales",
   "boiler service",
   "estimates",
-  "Trane",
-  "Carrier",
-  "WaterFurnace",
-  "Fulton MD",
-  "Highland MD",
+  "Bosch",
+  "Goodman",
+  "Washington DC HVAC",
+  "DC heating and air conditioning",
   "Howard County HVAC",
+  "Carroll County HVAC",
 ];
 
 export const SERVICE_OPTIONS = [

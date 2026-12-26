@@ -73,7 +73,7 @@ export default function HomePage() {
               {COMPANY.name}
             </p>
             <h1 className="max-w-3xl text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
-              Reliable Heating &amp; Cooling for Highland and Howard County
+              Reliable Heating &amp; Cooling for Washington, DC, Howard &amp; Carroll County
             </h1>
             <p className="mt-5 max-w-2xl text-lg text-navy-100">
               Family-owned and operated in Howard County since 1958 — honest,
@@ -195,12 +195,9 @@ export default function HomePage() {
             </div>
             <ul className="grid grid-cols-2 gap-3 text-sm font-medium text-navy-800">
               {[
-                "Highland",
-                "Clarksville",
-                "Fulton",
-                "Dayton",
-                "Maple Lawn",
+                "Washington, DC",
                 "Howard County",
+                "Carroll County",
               ].map((c) => (
                 <li
                   key={c}
